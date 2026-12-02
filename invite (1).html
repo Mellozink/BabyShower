@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’re Invited: Dave &amp; Charisse’s Baby Shower</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&display=swap">
+<style>
+:root{--page:#e9f0f7;--note:#5f6b78;--paper:#fbfdff;--ink:#3f4a57;--blue:#bcd7f3;--blue2:#7fb0e0;--navy:#2a62a3;--line:#d3dde8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#20262e;--note:#c5cdd6}}
+:root[data-theme="dark"]{--page:#20262e;--note:#c5cdd6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.15rem/1.55 "Cormorant Garamond",Georgia,serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1;margin:0}
+.caps{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin:0;font-weight:600}
+.center{text-align:center}
+.bow{width:70px;height:60px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86'%3E%3Cpath d='M50 38C30 6 4 8 6 34c2 24 28 22 44 6z' fill='%23bcd7f3' stroke='%237fb0e0' stroke-width='3'/%3E%3Cpath d='M50 38C70 6 96 8 94 34c-2 24-28 22-44 6z' fill='%23bcd7f3' stroke='%237fb0e0' stroke-width='3'/%3E%3Cpath d='M46 44L26 82M54 44l20 38' stroke='%237fb0e0' stroke-width='9' stroke-linecap='round'/%3E%3Crect x='40' y='30' width='20' height='20' rx='6' fill='%237fb0e0'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(40,60,80,.18))}
+.env{position:relative;overflow:hidden;min-height:100vh;display:grid;place-content:center;justify-items:center;padding:22vh 20px 8vh;gap:34px}
+.envwrap{position:relative;width:min(88vw,440px);aspect-ratio:3/2;cursor:pointer;perspective:1400px;outline-offset:10px;z-index:1}
+.tap{position:relative;z-index:1}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky svg{position:absolute;bottom:-150px;left:var(--x);width:var(--s);height:calc(var(--s)*1.67);animation:float var(--t) linear infinite;animation-delay:var(--d);opacity:.95;will-change:transform}
+@keyframes float{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(16px,-30vh) rotate(4deg)}50%{transform:translate(-10px,-65vh) rotate(-4deg)}75%{transform:translate(14px,-95vh) rotate(4deg)}100%{transform:translate(-6px,-135vh) rotate(-3deg)}}
+.envwrap>*{position:absolute}
+.back{inset:0;background:#cfd9e4;border-radius:6px;box-shadow:0 22px 40px rgba(40,60,80,.28)}
+.letter{left:7%;right:7%;top:7%;bottom:7%;background:#fff;border-radius:4px;z-index:1;display:grid;place-items:center;text-align:center;transition:transform 1.6s ease .9s}
+.letter span{font:400 2rem "Great Vibes",cursive;color:var(--blue2)}
+.letter .tb{position:absolute;top:6px;height:auto;display:block}
+.letter .tb.l{left:10px;width:58px}.letter .tb.r{right:10px;width:74px}
+.pocket{inset:0;z-index:2;border-radius:6px;background:linear-gradient(#e6edf4,#dae3ec);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.flap{left:0;right:0;top:0;height:54%;z-index:3;background:#edf3f9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.2s ease,z-index 0s .7s}
+.face{inset:0;z-index:4;pointer-events:none;display:grid;place-content:center;text-align:center;padding-top:14%;transition:opacity .7s}
+.face h1{font:400 clamp(2.2rem,9vw,3rem)/1.1 "Great Vibes",cursive;margin:0}
+.face p{margin:2px 0 0;font-size:1.05rem}
+.face .bow{position:absolute;width:54px;height:46px}
+.face .t1{left:5%;top:30%;transform:rotate(-10deg)}.face .t2{right:6%;bottom:6%;transform:rotate(10deg)}
+.open .face{opacity:0}.open .flap{transform:rotateX(180deg);z-index:0}.open .letter{transform:translateY(-62%)}
+.tap{letter-spacing:.3em;font-size:.9rem;font-weight:600;color:var(--note);margin:0;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.sheet{max-width:640px;margin:0 auto;padding:28px 14px 20px}
+.in{animation:fadein 1.6s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(24px)}}
+.paper{background:var(--paper);border-radius:10px;box-shadow:0 14px 34px rgba(40,60,80,.18);padding:34px 22px}
+.invite{position:relative;text-align:center;transform:rotate(-1deg);padding:84px 20px 40px}
+.invite>.bow{position:absolute;top:-22px;width:84px;height:72px}
+.invite>.b1{left:-14px;transform:rotate(-10deg)}.invite>.b2{right:-14px;transform:rotate(10deg)}
+.invite .caps{margin:10px 0}
+.xl{font-size:clamp(3rem,13vw,4.4rem)}.md{font-size:2.4rem}.big{font-size:2.8rem;color:var(--blue2)}
+.invite h1{margin:6px 0}
+.place{margin:12px 0 0;font-size:1.25rem}
+.duo{display:flex;justify-content:center;align-items:center;gap:22px;margin:26px 0 8px;flex-wrap:wrap}
+.balloons{width:112px;height:187px;animation:bob 5s ease-in-out infinite;overflow:visible}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.dot{width:158px;height:158px;border-radius:50%;background:var(--paper);box-shadow:0 10px 24px rgba(40,60,80,.22);display:grid;place-content:center;text-align:center;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.dot b{font:700 1.15rem/1.15 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase}
+.dot i{font:400 1.5rem "Great Vibes",cursive}
+.dot:focus-visible,.btn:focus-visible,input:focus-visible,.chip input:focus-visible+span,.yn input:focus-visible+span{outline:3px solid var(--blue2);outline-offset:3px}
+section{margin-top:34px}
+label.f,legend{font-weight:700;display:block;margin:0 0 4px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=number]{width:100%;font:inherit;color:#3f4a57;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.hint{font-size:1rem;color:var(--note);margin:8px 0 14px}
+form{display:grid;gap:16px}
+.btn{border:0;border-radius:999px;background:var(--blue);color:#2f3a46;font:700 1.1rem "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;cursor:pointer;justify-self:center;min-width:200px;text-decoration:none;text-align:center}
+.btn.alt{background:#fff;border:1.5px solid #3f4a57}
+.err{color:#b8324e;font-weight:600;min-height:1.2em;margin:0;text-align:center}
+.rhead{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0 0 10px}
+.rs{font-size:clamp(3.4rem,17vw,5.6rem);text-align:center;margin:0;line-height:1}
+.rb{width:clamp(48px,14vw,74px);height:auto;flex:none;display:block}
+.panel{border:2px solid var(--blue);border-radius:8px;padding:20px 16px;background:#fff;color:#3f4a57}
+.yn{display:grid;gap:8px}.yn label,.chip{position:relative;cursor:pointer}
+.yn input,.chip input{position:absolute;opacity:0}
+.yn span{display:block;padding:10px 14px;border-radius:6px;background:#e5e8ec;font-weight:600}
+.yn .y span{background:var(--blue)}
+.yn input:checked+span{box-shadow:0 0 0 3px #3f4a57 inset}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip span{display:inline-block;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue2)}
+.out{display:none;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:14px;white-space:pre-wrap}
+.out.on{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.note{text-align:center;color:var(--note);padding:22px 20px 40px;font-size:1.05rem}
+.note a{color:inherit}
+@media (max-width:520px){.invite>.bow{width:66px;height:57px}.invite>.b1{left:-8px}.invite>.b2{right:-8px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- soft, photo-like shading -->
+<radialGradient id="gfur" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#f0cb95"/><stop offset=".55" stop-color="#d6a066"/><stop offset="1" stop-color="#a97440"/></radialGradient>
+<radialGradient id="gmuz" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#fcf0d8"/><stop offset="1" stop-color="#e4c696"/></radialGradient>
+<radialGradient id="gb1" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f2f8fe"/><stop offset=".45" stop-color="#bfd8f2"/><stop offset="1" stop-color="#86b0de"/></radialGradient>
+<radialGradient id="gb2" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f7fbff"/><stop offset=".45" stop-color="#aecdee"/><stop offset="1" stop-color="#7ba6d6"/></radialGradient>
+<radialGradient id="gb3" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eef2f7"/><stop offset="1" stop-color="#c6d1de"/></radialGradient>
+<radialGradient id="gb4" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f3f8fd"/><stop offset=".5" stop-color="#cfe2f6"/><stop offset="1" stop-color="#97bde6"/></radialGradient>
+<linearGradient id="gbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f0fb"/><stop offset=".5" stop-color="#aecdee"/><stop offset="1" stop-color="#7fa9d9"/></linearGradient>
+<linearGradient id="gcar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2f5"/><stop offset="1" stop-color="#8db3de"/></linearGradient>
+<radialGradient id="gwood" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3dfb8"/><stop offset="1" stop-color="#c79a5f"/></radialGradient>
+<filter id="fur" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1 .7" numOctaves="2" seed="11" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 .52  0 0 0 0 .32  0 0 0 0 .14  1.9 0 0 0 -.75" result="dark"/><feComposite in="dark" in2="d" operator="in" result="dk"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 1.7 0 0 -.9" result="lite"/><feComposite in="lite" in2="d" operator="in" result="lt"/><feMerge><feMergeNode in="d"/><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="sh2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".8"/></filter>
+
+<!-- single balloons (plain, floating) -->
+<symbol id="bal" viewBox="0 0 60 100"><ellipse cx="30" cy="34" rx="24" ry="30" fill="url(#gb1)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/><ellipse cx="20" cy="21" rx="5" ry="9" transform="rotate(-18 20 21)" fill="#fff" fill-opacity=".7" filter="url(#sh2)"/><path d="M25.5 63.5L30 69.5L34.5 63.5Q30 61 25.5 63.5z" fill="#79a3d1"/><path d="M30 69c-5 8 5 14 0 29" fill="none" stroke="#b3b8bf" stroke-width="1"/></symbol>
+<symbol id="bal2" viewBox="0 0 60 100"><ellipse cx="30" cy="34" rx="24" ry="30" fill="url(#gb4)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/><ellipse cx="20" cy="21" rx="5" ry="9" transform="rotate(-18 20 21)" fill="#fff" fill-opacity=".75" filter="url(#sh2)"/><path d="M25.5 63.5L30 69.5L34.5 63.5Q30 61 25.5 63.5z" fill="#8fb4de"/><path d="M30 69c-5 8 5 14 0 29" fill="none" stroke="#b3b8bf" stroke-width="1"/></symbol>
+
+<!-- bear head: round, fluffy, pale muzzle, glossy eyes and nose (origin = head centre) -->
+<g id="head">
+<g filter="url(#fur)"><circle cx="-19.5" cy="-18" r="9.5" fill="url(#gfur)"/><circle cx="19.5" cy="-18" r="9.5" fill="url(#gfur)"/><circle cx="0" cy="0" r="24" fill="url(#gfur)"/></g>
+<ellipse cx="-19.5" cy="-17.5" rx="5.2" ry="5" fill="#e8c79c" filter="url(#sh2)"/><ellipse cx="19.5" cy="-17.5" rx="5.2" ry="5" fill="#e8c79c" filter="url(#sh2)"/>
+<ellipse cx="-8" cy="-14" rx="10" ry="5" fill="#f6d9a9" opacity=".45" filter="url(#sh)"/>
+<ellipse cx="-15" cy="7" rx="5" ry="3.5" fill="#e59a7a" opacity=".28" filter="url(#sh)"/><ellipse cx="15" cy="7" rx="5" ry="3.5" fill="#e59a7a" opacity=".28" filter="url(#sh)"/>
+<g filter="url(#fur)"><ellipse cx="0" cy="8" rx="11.5" ry="9.5" fill="url(#gmuz)"/></g>
+<circle cx="-9.5" cy="-2.5" r="2.7" fill="#2e2018"/><circle cx="9.5" cy="-2.5" r="2.7" fill="#2e2018"/>
+<circle cx="-10.4" cy="-3.5" r=".9" fill="#fff"/><circle cx="8.6" cy="-3.5" r=".9" fill="#fff"/>
+<ellipse cx="0" cy="3.4" rx="4" ry="2.9" fill="#3a261c"/><ellipse cx="-1.1" cy="2.3" rx="1.5" ry=".8" fill="#fff" opacity=".55"/>
+<path d="M0 6.2v3M-5 10.2q5 4 10 0" fill="none" stroke="#4a3226" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+
+<!-- satin bow tie (origin = knot) -->
+<g id="bowtie">
+<path d="M-3.5 3L-10 22L-5 19.5L-2 24L1 3z" fill="url(#gbow)" stroke="#6f9ccf" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M3.5 3L10 21L5 18.5L2 23L-1 3z" fill="url(#gbow)" stroke="#6f9ccf" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M-2 0L-19 -10Q-23 0 -19 10Z" fill="url(#gbow)" stroke="#6f9ccf" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M2 0L19 -10Q23 0 19 10Z" fill="url(#gbow)" stroke="#6f9ccf" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M-4 0L-17 -7M-4 0L-18 0M-4 0L-17 7M4 0L17 -7M4 0L18 0M4 0L17 7" stroke="#5f8fc6" stroke-width=".6" opacity=".55" fill="none"/>
+<path d="M-6 -2L-16 -7.5M6 -2L16 -7.5" stroke="#fff" stroke-width="1.1" opacity=".5" stroke-linecap="round"/>
+<rect x="-4.5" y="-5.5" width="9" height="11" rx="3.5" fill="url(#gbow)" stroke="#5f8fc6" stroke-width=".9"/>
+<path d="M-2 -3.5Q0 -4.5 2 -3.5" stroke="#fff" opacity=".6" stroke-width="1" fill="none"/>
+</g>
+
+<!-- paw pad -->
+<g id="pad"><ellipse cx="0" cy="1.2" rx="4.4" ry="3.6" fill="#7d4f33"/><circle cx="-4" cy="-3.2" r="1.5" fill="#7d4f33"/><circle cx="0" cy="-4.6" r="1.5" fill="#7d4f33"/><circle cx="4" cy="-3.2" r="1.5" fill="#7d4f33"/><ellipse cx="-1.2" cy=".3" rx="1.5" ry=".8" fill="#fff" opacity=".25"/></g>
+
+<!-- bunch of balloons with strings -->
+<g id="gbunch" transform="translate(8 0)">
+<path d="M62 36L72 104M38 41L72 104M24 56L72 104M76 55L72 104M50 58L72 104" stroke="#b3b8bf" stroke-width=".8" fill="none"/>
+<ellipse cx="62" cy="17" rx="15" ry="19" fill="url(#gb2)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="38" cy="22" rx="15" ry="19" fill="url(#gb1)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="24" cy="40" rx="12" ry="16" fill="url(#gb4)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="76" cy="38" rx="13" ry="17" fill="url(#gb1)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="50" cy="40" rx="14" ry="18" fill="url(#gb3)" stroke="#aebccc" stroke-opacity=".5" stroke-width=".8"/>
+<g fill="#fff" filter="url(#sh2)"><ellipse cx="31" cy="14" rx="3.5" ry="7" opacity=".6"/><ellipse cx="55" cy="9" rx="3.5" ry="7" opacity=".6"/><ellipse cx="19" cy="34" rx="2.6" ry="5" opacity=".6"/><ellipse cx="70" cy="31" rx="3" ry="6" opacity=".6"/><ellipse cx="44" cy="32" rx="3" ry="6" opacity=".9"/></g>
+</g>
+
+<!-- standing bear holding balloons -->
+<g id="gted">
+<use href="#gbunch"/>
+<g filter="url(#fur)">
+<ellipse cx="50" cy="145" rx="21" ry="21" fill="url(#gfur)"/>
+<ellipse cx="24" cy="140" rx="7" ry="12.5" transform="rotate(62 24 140)" fill="url(#gfur)"/>
+<circle cx="14" cy="147" r="6.5" fill="url(#gfur)"/>
+<ellipse cx="77" cy="124" rx="7" ry="13" transform="rotate(15 77 124)" fill="url(#gfur)"/>
+<circle cx="80" cy="109" r="6.5" fill="url(#gfur)"/>
+<ellipse cx="38" cy="159" rx="11" ry="7.5" fill="url(#gfur)"/><ellipse cx="62" cy="159" rx="11" ry="7.5" fill="url(#gfur)"/>
+</g>
+<ellipse cx="50" cy="148" rx="12" ry="13" fill="url(#gmuz)" opacity=".85" filter="url(#sh)"/>
+<ellipse cx="38" cy="159.5" rx="7" ry="4.8" fill="#ecd0a4"/><ellipse cx="62" cy="159.5" rx="7" ry="4.8" fill="#ecd0a4"/>
+<use href="#pad" transform="translate(38 160) scale(.7)"/><use href="#pad" transform="translate(62 160) scale(.7)"/>
+<use href="#head" transform="translate(50 113)"/>
+<use href="#bowtie" transform="translate(50 138) scale(.8)"/>
+</g>
+
+<!-- sitting bear: body, then head + bow (arms are added per use) -->
+<g id="gsitbody">
+<g filter="url(#fur)">
+<ellipse cx="50" cy="146" rx="25" ry="21" fill="url(#gfur)"/>
+<ellipse cx="27" cy="157" rx="13" ry="10" transform="rotate(-12 27 157)" fill="url(#gfur)"/>
+<ellipse cx="73" cy="157" rx="13" ry="10" transform="rotate(12 73 157)" fill="url(#gfur)"/>
+</g>
+<ellipse cx="50" cy="150" rx="13" ry="12" fill="url(#gmuz)" opacity=".85" filter="url(#sh)"/>
+<ellipse cx="26" cy="157" rx="8" ry="6.8" transform="rotate(-12 26 157)" fill="#ecd0a4"/><ellipse cx="74" cy="157" rx="8" ry="6.8" transform="rotate(12 74 157)" fill="#ecd0a4"/>
+<use href="#pad" transform="translate(26 157.5) scale(.85) rotate(-12)"/><use href="#pad" transform="translate(74 157.5) scale(.85) rotate(12)"/>
+</g>
+<g id="gsithead"><use href="#head" transform="translate(50 112)"/><use href="#bowtie" transform="translate(50 137) scale(.85)"/></g>
+<g id="garmsrest"><g filter="url(#fur)"><ellipse cx="30" cy="138" rx="7" ry="12" transform="rotate(22 30 138)" fill="url(#gfur)"/><ellipse cx="70" cy="138" rx="7" ry="12" transform="rotate(-22 70 138)" fill="url(#gfur)"/></g></g>
+
+<!-- sitting bear with one balloon -->
+<g id="gted2">
+<path d="M50 55C48 78 84 92 81 114" stroke="#b3b8bf" stroke-width=".9" fill="none"/>
+<ellipse cx="50" cy="28" rx="21" ry="26" fill="url(#gb1)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="41" cy="17" rx="4" ry="9" transform="rotate(-18 41 17)" fill="#fff" fill-opacity=".65" filter="url(#sh2)"/>
+<path d="M46 53.5L50 59L54 53.5Q50 51 46 53.5z" fill="#79a3d1"/>
+<use href="#gsitbody"/>
+<g filter="url(#fur)"><ellipse cx="30" cy="138" rx="7" ry="12" transform="rotate(22 30 138)" fill="url(#gfur)"/><ellipse cx="76" cy="130" rx="7" ry="12.5" transform="rotate(22 76 130)" fill="url(#gfur)"/><circle cx="81" cy="117" r="6.3" fill="url(#gfur)"/></g>
+<use href="#gsithead"/>
+</g>
+
+<!-- bear driving a little blue car (with a hair bow, like the photo) -->
+<g id="gcar">
+<g filter="url(#fur)"><ellipse cx="50" cy="136" rx="17" ry="14" fill="url(#gfur)"/></g>
+<use href="#head" transform="translate(50 113)"/>
+<use href="#bowtie" transform="translate(50 135) scale(.7)"/>
+<use href="#bowtie" transform="translate(69 94) rotate(26) scale(.5)"/>
+<path d="M12 156Q12 148 22 147L40 146Q44 142 50 142Q56 142 60 146L80 147Q90 148 90 156L90 158L12 158Z" fill="url(#gcar)" stroke="#6f9ccf" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M16 152L84 152" stroke="#fff" stroke-width="1" opacity=".55" fill="none"/>
+<path d="M44 145Q50 142 56 145" stroke="#6f9ccf" stroke-width=".8" fill="none"/>
+<circle cx="84" cy="151" r="2.6" fill="#f8efdb" stroke="#b78a5a" stroke-width=".8"/><circle cx="17" cy="151" r="2.2" fill="#f8efdb" stroke="#b78a5a" stroke-width=".8"/>
+<ellipse cx="50" cy="143.5" rx="9.5" ry="2.8" fill="none" stroke="#b78a5a" stroke-width="1.8"/>
+<g filter="url(#fur)"><circle cx="41.5" cy="143.5" r="3.6" fill="url(#gfur)"/><circle cx="58.5" cy="143.5" r="3.6" fill="url(#gfur)"/></g>
+<circle cx="28" cy="158.5" r="7.5" fill="url(#gwood)" stroke="#b78a5a" stroke-width="1"/><circle cx="28" cy="158.5" r="4" fill="#f8efdb" stroke="#b78a5a" stroke-width=".6"/><circle cx="28" cy="158.5" r="1.3" fill="#b78a5a"/>
+<circle cx="75" cy="158.5" r="7.5" fill="url(#gwood)" stroke="#b78a5a" stroke-width="1"/><circle cx="75" cy="158.5" r="4" fill="#f8efdb" stroke="#b78a5a" stroke-width=".6"/><circle cx="75" cy="158.5" r="1.3" fill="#b78a5a"/>
+</g>
+
+<!-- floating: car bear lifted by two balloons -->
+<g id="gted3">
+<path d="M40 47L50 92M62 41L52 92" stroke="#b3b8bf" stroke-width=".8" fill="none"/>
+<ellipse cx="40" cy="28" rx="15" ry="20" fill="url(#gb1)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<ellipse cx="62" cy="22" rx="15" ry="20" fill="url(#gb4)" stroke="#6f9bd0" stroke-opacity=".25" stroke-width=".8"/>
+<g fill="#fff" filter="url(#sh2)"><ellipse cx="33" cy="18" rx="3.5" ry="7" opacity=".65"/><ellipse cx="55" cy="12" rx="3.5" ry="7" opacity=".7"/></g>
+<use href="#gcar"/>
+</g>
+
+<!-- static versions with a soft ground shadow -->
+<g id="gsitfull"><ellipse cx="50" cy="167" rx="38" ry="3.5" fill="#33475c" opacity=".2" filter="url(#sh)"/><use href="#gsitbody"/><use href="#garmsrest"/><use href="#gsithead"/></g>
+<g id="gcarfull"><ellipse cx="50" cy="166.5" rx="42" ry="3.2" fill="#33475c" opacity=".2" filter="url(#sh)"/><use href="#gcar"/></g>
+</defs></svg>
+
+<div class="env" id="env">
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 60 100" style="--x:4%;--s:58px;--t:17s;--d:-0s"><use href="#bal"/></svg><svg viewBox="0 0 60 100" style="--x:20%;--s:46px;--t:21s;--d:-9s"><use href="#bal2"/></svg><svg viewBox="0 0 60 100" style="--x:36%;--s:66px;--t:19s;--d:-4s"><use href="#bal"/></svg><svg viewBox="0 0 60 100" style="--x:52%;--s:50px;--t:16s;--d:-12s"><use href="#bal2"/></svg><svg viewBox="0 0 60 100" style="--x:66%;--s:44px;--t:22s;--d:-7s"><use href="#bal"/></svg><svg viewBox="0 0 60 100" style="--x:78%;--s:64px;--t:18s;--d:-2s"><use href="#bal2"/></svg><svg viewBox="0 0 60 100" style="--x:90%;--s:52px;--t:20s;--d:-14s"><use href="#bal"/></svg><svg viewBox="0 0 60 100" style="--x:10%;--s:40px;--t:24s;--d:-17s"><use href="#bal2"/></svg><svg viewBox="0 0 100 167" style="--x:12%;--s:92px;--t:24s;--d:-5s"><use href="#gted"/></svg><svg viewBox="0 0 100 167" style="--x:60%;--s:86px;--t:27s;--d:-15s"><use href="#gted2"/></svg><svg viewBox="0 0 100 167" style="--x:76%;--s:84px;--t:25s;--d:-21s"><use href="#gted3"/></svg><svg viewBox="0 0 100 167" style="--x:30%;--s:80px;--t:28s;--d:-1s"><use href="#gted"/></svg></div>
+<div class="envwrap" id="envbtn" role="button" tabindex="0" aria-label="Tap to open the invitation">
+<div class="back"></div>
+<div class="letter"><svg class="tb l" viewBox="8 82 84 90" aria-hidden="true"><use href="#gsitfull"/></svg><svg class="tb r" viewBox="6 80 92 90" aria-hidden="true"><use href="#gcarfull"/></svg><span>It’s a Boy!</span></div>
+<div class="pocket"></div>
+<div class="flap"></div>
+<div class="face">
+<span class="bow t1"></span><span class="bow t2"></span>
+<h1>You’re Invited</h1><p>January 3, 2027</p>
+</div>
+</div>
+<p class="tap">TAP TO OPEN</p>
+</div>
+
+<div id="main" hidden>
+<div class="sheet">
+<article class="paper invite">
+<span class="bow b1"></span><span class="bow b2"></span>
+<p class="script big">It’s a Boy!</p>
+<p class="caps">Please join us for a</p>
+<h1 class="script xl">Baby Shower</h1>
+<p class="caps">Honoring the parents-to-be</p>
+<p class="script md">Dave &amp; Charisse</p>
+<p class="place">Saturday, January 3, 2027  at 10:00 AM<br>Residencia de Matiga<br>Merida, Leyte<br>(Note: Wear something white.)</p>
+</article>
+
+<div class="duo">
+<svg class="balloons" viewBox="0 0 100 167" aria-hidden="true"><use href="#gted"/></svg>
+<a class="dot" href="#rsvp" data-go="rsvp"><b>RSVP</b><i>click here</i></a>
+</div>
+
+<section id="rsvp" class="paper">
+<div class="rhead">
+<svg class="rb" viewBox="8 82 84 90" aria-hidden="true"><use href="#gsitfull"/></svg>
+<p class="script rs">RSVP</p>
+<svg class="rb" viewBox="6 80 92 90" aria-hidden="true"><use href="#gcarfull"/></svg>
+</div>
+<p class="caps center" style="margin-bottom:16px">Please let us know you’re coming</p>
+<form id="f" class="panel" novalidate>
+<div><label class="f" for="name">Your name*</label><input id="name" type="text" autocomplete="name"></div>
+<fieldset><legend>Are you coming?*</legend>
+<div class="yn">
+<label class="y"><input type="radio" name="c" value="yes"><span>Absolutely, wouldn’t miss it!</span></label>
+<label><input type="radio" name="c" value="no"><span>Can’t make it this time</span></label>
+</div></fieldset>
+<div><label class="f" for="n">How many guests, including you?</label><input id="n" type="number" min="1" max="10" value="1"></div>
+<fieldset><legend>What will you bring?</legend>
+<p class="hint" style="margin:0 0 8px">Optional. Pick as many as you like so we can avoid doubles.</p>
+<div class="chips" id="chips"></div></fieldset>
+<div><label class="f" for="note">Comments</label><input id="note" type="text" placeholder="A message for baby boy"></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">RSVP</button>
+<p class="center" id="saved" style="margin:0;font-weight:700"></p>
+<div class="out" id="out" aria-live="polite"></div>
+<div class="actions" id="act" hidden>
+<button class="btn" type="button" id="copy">Copy message</button>
+<a class="btn alt" id="sms" href="#">Send by text</a>
+</div>
+</form>
+</section>
+<p class="note"><a href="#" id="back">Back to envelope</a><br><br>Questions? Call or text Dave &amp; Charisse at <a href="tel:09659865293">0965 986 5293</a>.</p>
+</div>
+</div>
+
+<script>
+var HOST_PHONE="09659865293";
+// RSVPs are saved to your Google Sheet through this Apps Script web app.
+var SHEET_URL="https://script.google.com/macros/s/AKfycby8618mD6PHDC1bE7ieNOOo2NgUS5yNqrKXIbaaCReC31PYZcQjgxHaJJGF5-ZQdoVz/exec";
+var $=function(i){return document.getElementById(i)};
+var cancel=false;
+["wheel","touchstart","keydown"].forEach(function(ev){window.addEventListener(ev,function(){cancel=true;},{passive:true});});
+function go(el){
+  var y0=window.pageYOffset,y1=el.getBoundingClientRect().top+y0-10,dur=2200,st=null;cancel=false;
+  function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+  function step(ts){if(cancel)return;if(st===null)st=ts;var p=Math.min((ts-st)/dur,1);window.scrollTo(0,y0+(y1-y0)*ease(p));if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();go($(a.getAttribute("data-go")));});});
+var wrap=$("envbtn"),opening=false;
+function openEnv(){
+  if(opening)return;opening=true;wrap.classList.add("open");
+  setTimeout(function(){$("env").hidden=true;var m=$("main");m.hidden=false;m.className="in";window.scrollTo(0,0);opening=false;},3200);
+}
+wrap.addEventListener("click",openEnv);
+wrap.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv();}});
+$("back").addEventListener("click",function(e){e.preventDefault();$("main").hidden=true;wrap.classList.remove("open");$("env").hidden=false;window.scrollTo(0,0);});
+var items=["Diapers","Wipes","Baby wash","Boy Onesies","Bottles","Pillows & Blankets","Burp cloths","Pacifiers","Baby lotion","Baby-Food or drinks","Peaboo Baby Products"];
+items.forEach(function(t){var l=document.createElement("label");l.className="chip";l.innerHTML='<input type="checkbox" value="'+t+'"><span>'+t+'</span>';$("chips").appendChild(l);});
+var f=$("f"),msg="";
+function post(type,data){data.type=type;return fetch(SHEET_URL,{method:"POST",body:JSON.stringify(data)}).then(function(r){return r.json();});}
+f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("name").value.trim(),c=f.querySelector("input[name=c]:checked");
+  if(!name){$("err").textContent="Add your name so we know who’s coming.";return;}
+  if(!c){$("err").textContent="Tell us if you’re coming.";return;}
+  $("err").textContent="";
+  var yes=c.value==="yes";
+  var bring=Array.prototype.map.call(f.querySelectorAll("#chips input:checked"),function(i){return i.value;});
+  var note=$("note").value.trim(),sv=$("saved"),btn=f.querySelector("button[type=submit]");
+  msg="Baby Shower RSVP: "+(yes?"I’ll be there! 🎉":"I can’t make it this time.")+"\nName: "+name+(yes?"\nGuests: "+$("n").value+"\nBringing: "+(bring.length?bring.join(", "):"Nothing yet"):"")+(note?"\nComments: "+note:"");
+  $("out").className="out";$("act").hidden=true;sv.textContent="Sending your RSVP...";btn.disabled=true;
+  post("rsvp",{name:name,coming:yes,guests:yes?(parseInt($("n").value,10)||1):0,bring:yes?bring:[],note:note,team:"Baby Boy"})
+  .then(function(r){if(!r||!r.ok)throw 0;sv.textContent="Thank you, "+name+"! Your RSVP was sent to Dave & Charisse.";btn.textContent="RSVP sent";})
+  .catch(function(){
+    sv.textContent="We couldn’t send your RSVP. Please try again, or send it by text below.";
+    $("out").textContent=msg;$("out").className="out on";$("act").hidden=false;
+    $("sms").href="sms:"+HOST_PHONE+"?&body="+encodeURIComponent(msg);
+  }).then(function(){btn.disabled=false;});
+});
+$("copy").addEventListener("click",function(){var b=this;if(navigator.clipboard){navigator.clipboard.writeText(msg).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy message";},1800);},function(){});}});
+</script>
+</body>
+</html>
