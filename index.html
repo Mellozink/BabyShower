@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You’re Invited: Dave &amp; Charisse’s Baby Shower</title>
+<meta name="claude:search" content="An animated baby shower invitation for Dave and Charisse, a baby boy. Tap an envelope to open a watercolor sky poster with bears, balloons and bunting, a dress code section with color circles, and an RSVP form. Looks like a soft blue and brown digital invitation card.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,600&family=Yellowtail&family=Playfair+Display:wght@400;500;600&family=Nunito:wght@800&display=swap">
 <style>
 :root{color-scheme:light;--page:#f7f4ec;--note:#5f6b78;--paper:#fdfeff;--ink:#3f4a57;--blue:#bcd7f3;--blue2:#7fb0e0;--navy:#2a62a3;--line:#d3dde8;
@@ -125,6 +126,15 @@ form{display:grid;gap:16px}
 .out{display:none;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:14px;white-space:pre-wrap}
 .out.on{display:block}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.seat{background:#eef5fc;border:1.5px solid var(--blue);border-radius:8px;padding:12px 14px;text-align:center}
+.seat b{display:block;font-size:1.2rem}
+.seat span{display:block;font-size:1rem;color:var(--note);margin-top:4px}
+.dress{text-align:center}
+.dress h2{margin:0 0 6px;font-size:clamp(2.6rem,12vw,3.6rem);color:#2f6f91}
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px;margin:22px 0 4px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px}
+.sw i{display:block;width:76px;height:76px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 8px 16px rgba(40,60,80,.18)}
+.sw span{font-size:.95rem;font-weight:700;line-height:1.2}
 .note{text-align:center;color:var(--note);padding:22px 20px 40px;font-size:1.05rem}
 .note a{color:inherit}
 @media (max-width:520px){.invite>.bow{width:66px;height:57px}.invite>.b1{left:-8px}.invite>.b2{right:-8px}}
@@ -326,7 +336,7 @@ form{display:grid;gap:16px}
 <div class="sheet">
 <article class="poster">
 <h1 class="sr">You’re invited to Dave &amp; Charisse’s Baby Shower</h1>
-<svg viewBox="0 0 1240 1754" role="img" aria-label="Baby shower invitation honoring the parents-to-be, Dave and Charisse. Sunday, January 3, 2027 at 10:00 AM, Residencia de Matiga, Lamanoc, Merida, Leyte. Wear something white.">
+<svg viewBox="0 0 1240 1754" role="img" aria-label="Baby shower invitation honoring the parents-to-be, Dave and Charisse. Sunday, January 3, 2027 at 10:00 AM, Residencia de Matiga, Lamanoc, Merida, Leyte.">
 <defs>
 <filter id="ppaper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .4  0 0 0 .55 0"/></filter>
 <filter id="pblur" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1840" height="2354"><feGaussianBlur stdDeviation="30"/></filter>
@@ -405,9 +415,9 @@ form{display:grid;gap:16px}
 <g transform="translate(1048 650)"><path d="M0 44q0-54 42-54 30 0 36 32l6 44q-4 20-42 20-42 0-42-42z" fill="#b8d8f1" stroke="#7aaed6" stroke-width="4"/><ellipse cx="30" cy="58" rx="28" ry="20" fill="#f6ead6"/><path d="M28 6q-26-22-30 6 10 14 30-6 26-22 30 6-10 14-30-6" stroke="#2f7fb8" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 <g transform="translate(1146 646)"><path d="M0 44q0-54 42-54 30 0 36 32l6 44q-4 20-42 20-42 0-42-42z" fill="#b8d8f1" stroke="#7aaed6" stroke-width="4"/><ellipse cx="30" cy="58" rx="28" ry="20" fill="#f6ead6"/><path d="M28 6q-26-22-30 6 10 14 30-6 26-22 30 6-10 14-30-6" stroke="#2f7fb8" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
 
-<!-- headline -->
-<text x="635" y="652" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-weight="600" font-size="60" fill="#9b7449" textLength="380" lengthAdjust="spacingAndGlyphs">Please join us for a</text>
-<text x="635" y="800" text-anchor="middle" font-family="Yellowtail,'Great Vibes',cursive" font-size="250" fill="#2f6f91" textLength="410" lengthAdjust="spacingAndGlyphs">Baby</text>
+<!-- headline (Baby shrunk and nudged so it clears "Please join us for a") -->
+<text x="635" y="626" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-weight="600" font-size="60" fill="#9b7449" textLength="380" lengthAdjust="spacingAndGlyphs">Please join us for a</text>
+<text x="635" y="805" text-anchor="middle" font-family="Yellowtail,'Great Vibes',cursive" font-size="190" fill="#2f6f91" textLength="330" lengthAdjust="spacingAndGlyphs">Baby</text>
 <text x="628" y="985" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-weight="400" font-size="230" fill="#9b7449" textLength="655" lengthAdjust="spacingAndGlyphs">Shower</text>
 <text x="628" y="1100" text-anchor="middle" font-family="Yellowtail,'Great Vibes',cursive" font-size="88" fill="#2f6f91" textLength="725" lengthAdjust="spacingAndGlyphs">honoring the parents to be</text>
 
@@ -423,7 +433,6 @@ form{display:grid;gap:16px}
 <g class="pf" style="animation-duration:6s"><ellipse cx="617" cy="1412" rx="62" ry="46" fill="#5f8fb4" stroke="#2f5f82" stroke-width="4"/><path d="M570 1392q47-26 94 0" fill="none" stroke="#9cc3de" stroke-width="5"/><circle cx="617" cy="1415" r="26" fill="#f2d7bb" stroke="#d6906a" stroke-width="10"/></g>
 <text x="620" y="1512" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="56" fill="#2f6f91">Dave &amp; Charisse</text>
 <g font-family="'Great Vibes',cursive" font-size="60" fill="#a9764b" text-anchor="middle"><text x="620" y="1585">We appreciate your</text><text x="618" y="1642">presence</text></g>
-<text x="620" y="1702" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-weight="600" font-size="38" fill="#5a4733">Wear something white</text>
 
 <!-- bottom clouds -->
 <g class="pf" style="animation-duration:11s;animation-delay:-5s"><use href="#pcl" transform="translate(150 1630) scale(1.5)" opacity=".85"/><use href="#pcl" transform="translate(680 1650) scale(1.6)" opacity=".85"/></g>
@@ -449,6 +458,22 @@ form{display:grid;gap:16px}
 </svg>
 </article>
 
+<section class="paper dress" id="dress" style="margin-top:22px">
+<p class="caps" style="margin-bottom:6px">Dress code</p>
+<h2 class="script">Wear something white</h2>
+<p style="margin:6px 0 0">White, brown, or any shade of blue.</p>
+<div class="swatches">
+<div class="sw"><i style="--c:#ffffff"></i><span>White</span></div>
+<div class="sw"><i style="--c:#f3ead8"></i><span>Cream</span></div>
+<div class="sw"><i style="--c:#c9a77c"></i><span>Tan</span></div>
+<div class="sw"><i style="--c:#8a5e3b"></i><span>Brown</span></div>
+<div class="sw"><i style="--c:#cfe3f8"></i><span>Baby blue</span></div>
+<div class="sw"><i style="--c:#7fb0e0"></i><span>Sky blue</span></div>
+<div class="sw"><i style="--c:#3f7fbf"></i><span>Royal blue</span></div>
+<div class="sw"><i style="--c:#1f3f6e"></i><span>Navy</span></div>
+</div>
+</section>
+
 <div class="duo">
 <svg class="balloons" viewBox="0 0 100 167" aria-hidden="true"><use href="#gted"/></svg>
 <a class="dot" href="#rsvp" data-go="rsvp"><b>RSVP</b><i>click here</i></a>
@@ -468,7 +493,7 @@ form{display:grid;gap:16px}
 <label class="y"><input type="radio" name="c" value="yes"><span>Absolutely, wouldn’t miss it!</span></label>
 <label><input type="radio" name="c" value="no"><span>Can’t make it this time</span></label>
 </div></fieldset>
-<div><label class="f" for="n">How many guests, including you?</label><input id="n" type="number" min="1" max="10" value="1"></div>
+<div class="seat"><b>We reserve 1 seat for you.</b><span>Message the parents for approval if you wish to have a plus one.</span></div>
 <fieldset><legend>What will you bring?</legend>
 <p class="hint" style="margin:0 0 8px">Optional. Pick as many as you like so we can avoid doubles.</p>
 <div class="chips" id="chips"></div></fieldset>
@@ -524,9 +549,9 @@ f.addEventListener("submit",function(e){
   var yes=c.value==="yes";
   var bring=Array.prototype.map.call(f.querySelectorAll("#chips input:checked"),function(i){return i.value;});
   var note=$("note").value.trim(),sv=$("saved"),btn=f.querySelector("button[type=submit]");
-  msg="Baby Shower RSVP: "+(yes?"I’ll be there! 🎉":"I can’t make it this time.")+"\nName: "+name+(yes?"\nGuests: "+$("n").value+"\nBringing: "+(bring.length?bring.join(", "):"Nothing yet"):"")+(note?"\nComments: "+note:"");
+  msg="Baby Shower RSVP: "+(yes?"I’ll be there! 🎉":"I can’t make it this time.")+"\nName: "+name+(yes?"\nSeats: 1\nBringing: "+(bring.length?bring.join(", "):"Nothing yet"):"")+(note?"\nComments: "+note:"");
   $("out").className="out";$("act").hidden=true;sv.textContent="Sending your RSVP...";btn.disabled=true;
-  post("rsvp",{name:name,coming:yes,guests:yes?(parseInt($("n").value,10)||1):0,bring:yes?bring:[],note:note,team:"Baby Boy"})
+  post("rsvp",{name:name,coming:yes,guests:yes?1:0,bring:yes?bring:[],note:note,team:"Baby Boy"})
   .then(function(r){if(!r||!r.ok)throw 0;sv.textContent="Thank you, "+name+"! Your RSVP was sent to Dave & Charisse.";btn.textContent="RSVP sent";})
   .catch(function(){
     sv.textContent="We couldn’t send your RSVP. Please try again, or send it by text below.";
