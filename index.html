@@ -460,7 +460,7 @@ form{display:grid;gap:16px}
 
 <section class="paper dress" id="dress" style="margin-top:22px">
 <p class="caps" style="margin-bottom:6px">Dress code</p>
-<h2 class="script">Wear something white</h2>
+<h2 class="script">Wear Something</h2>
 <p style="margin:6px 0 0">White, brown, or any shade of blue.</p>
 <div class="swatches">
 <div class="sw"><i style="--c:#ffffff"></i><span>White</span></div>
@@ -536,7 +536,7 @@ function openEnv(){
 wrap.addEventListener("click",openEnv);
 wrap.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv();}});
 $("back").addEventListener("click",function(e){e.preventDefault();$("main").hidden=true;document.body.classList.remove("shown");wrap.classList.remove("open");$("env").hidden=false;window.scrollTo(0,0);});
-var items=["Diapers","Wipes","Baby wash","Boy Onesies","Bottles","Pillows & Blankets","Burp cloths","Pacifiers","Baby lotion","Baby-Food or drinks","Peaboo Baby Products"];
+var items=["Cash gifts","Diapers","Wipes/Dry Wipes","Baby wash/shampoo","Baby Clothes","Bottles","Receiving Blankets","Burp cloths","Pacifiers","Baby lotion","Peaboo Baby Products"];
 items.forEach(function(t){var l=document.createElement("label");l.className="chip";l.innerHTML='<input type="checkbox" value="'+t+'"><span>'+t+'</span>';$("chips").appendChild(l);});
 var f=$("f"),msg="";
 function post(type,data){data.type=type;return fetch(SHEET_URL,{method:"POST",body:JSON.stringify(data)}).then(function(r){return r.json();});}
