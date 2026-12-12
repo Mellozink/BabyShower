@@ -10,17 +10,17 @@
 :root{color-scheme:light;--page:#f7f4ec;--note:#5f6b78;--paper:#fdfeff;--ink:#3f4a57;--blue:#bcd7f3;--blue2:#7fb0e0;--navy:#2a62a3;--line:#d3dde8;
 --sky1:#fbf9f3;--sky2:#f3f1e8;--wash:rgba(140,190,238,.6);--c1:#f6fbff;--c2:#c9e0f7;--cstroke:#ffffff;--tex:.32;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#f3f1e8}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:400 1.15rem/1.55 "Cormorant Garamond",Georgia,serif}
+body{margin:0;background:transparent;color:var(--ink);font:400 1.15rem/1.55 "Cormorant Garamond",Georgia,serif}
 .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1;margin:0}
 .caps{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin:0;font-weight:600}
 .center{text-align:center}
 .bow{width:70px;height:60px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86'%3E%3Cpath d='M50 38C30 6 4 8 6 34c2 24 28 22 44 6z' fill='%23bcd7f3' stroke='%237fb0e0' stroke-width='3'/%3E%3Cpath d='M50 38C70 6 96 8 94 34c-2 24-28 22-44 6z' fill='%23bcd7f3' stroke='%237fb0e0' stroke-width='3'/%3E%3Cpath d='M46 44L26 82M54 44l20 38' stroke='%237fb0e0' stroke-width='9' stroke-linecap='round'/%3E%3Crect x='40' y='30' width='20' height='20' rx='6' fill='%237fb0e0'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(40,60,80,.18))}
 
 /* ===== Watercolor sky background (fixed, behind everything) ===== */
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+.bg{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:
 radial-gradient(75% 30% at 0% 0%,var(--wash),transparent 75%),
 radial-gradient(75% 30% at 100% 2%,var(--wash),transparent 75%),
 radial-gradient(40% 55% at 0% 45%,var(--wash),transparent 75%),
@@ -28,11 +28,11 @@ radial-gradient(40% 55% at 100% 55%,var(--wash),transparent 75%),
 radial-gradient(85% 32% at 0% 100%,var(--wash),transparent 75%),
 radial-gradient(85% 32% at 100% 98%,var(--wash),transparent 75%),
 linear-gradient(var(--sky1),var(--sky2))}
-.bg::after{content:"";position:absolute;inset:0;opacity:var(--tex);mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.layer{position:absolute;inset:0;transform:translateY(calc(var(--py,0)*-1px));will-change:transform}
-.cl{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;opacity:var(--o,.85);overflow:visible;filter:drop-shadow(0 6px 10px rgba(110,150,200,.2));animation:drift var(--t) linear infinite;animation-delay:var(--d);will-change:transform}
+.bg::after{content:"";position:absolute;inset:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.layer{position:absolute;inset:0;transform:translate3d(0,calc(var(--py,0)*-1px),0);will-change:transform}
+.cl{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;opacity:var(--o,.85);overflow:visible;animation:drift var(--t) linear infinite;animation-delay:var(--d);will-change:transform}
 @keyframes drift{from{transform:translate(-100%,0)}50%{transform:translate(calc(50vw - 50%),-10px)}to{transform:translate(calc(100vw + 100%),0)}}
-.bk{position:absolute;height:auto;overflow:visible;filter:drop-shadow(0 6px 12px rgba(110,150,200,.22));animation:sway 11s ease-in-out infinite alternate}
+.bk{position:absolute;height:auto;overflow:visible;animation:sway 11s ease-in-out infinite alternate}
 .bk.a{left:-70px;bottom:-34px;width:min(62vw,380px)}
 .bk.b{right:-90px;bottom:-24px;width:min(70vw,420px);transform:scaleX(-1);animation-name:sway2;animation-delay:-4s}
 .bk.c{left:-80px;top:70px;width:min(44vw,260px);opacity:.8;animation-delay:-7s}
@@ -51,7 +51,7 @@ linear-gradient(var(--sky1),var(--sky2))}
 .env{position:relative;z-index:1;overflow:hidden;min-height:100vh;display:grid;place-content:center;justify-items:center;padding:22vh 20px 8vh;gap:34px}
 .envwrap{position:relative;width:min(88vw,440px);aspect-ratio:3/2;cursor:pointer;perspective:1400px;outline-offset:10px;z-index:1}
 .tap{position:relative;z-index:1}
-.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.sky{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden;z-index:0;pointer-events:none}
 .sky svg{position:absolute;bottom:-150px;left:var(--x);width:var(--s);height:calc(var(--s)*1.67);animation:float var(--t) linear infinite;animation-delay:var(--d);opacity:.95;will-change:transform}
 @keyframes float{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(16px,-30vh) rotate(4deg)}50%{transform:translate(-10px,-65vh) rotate(-4deg)}75%{transform:translate(14px,-95vh) rotate(4deg)}100%{transform:translate(-6px,-135vh) rotate(-3deg)}}
 .envwrap>*{position:absolute}
