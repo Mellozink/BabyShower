@@ -129,6 +129,14 @@ form{display:grid;gap:16px}
 .seat{background:#eef5fc;border:1.5px solid var(--blue);border-radius:8px;padding:12px 14px;text-align:center}
 .seat b{display:block;font-size:1.2rem}
 .seat span{display:block;font-size:1rem;color:var(--note);margin-top:4px}
+.ty{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(63,74,87,.45);overflow-y:auto;animation:tyin .5s ease both}
+@keyframes tyin{from{opacity:0}}
+.tycard{width:min(100%,460px);background:var(--paper);border-radius:14px;box-shadow:0 20px 50px rgba(40,60,80,.35);padding:30px 22px 26px;text-align:center;border:2px solid var(--blue)}
+.tycard .row{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.tycard .rb{width:clamp(52px,16vw,78px)}
+.tycard h2{margin:6px 0 4px;font-size:clamp(3rem,14vw,4.2rem);color:#2f6f91}
+.tycard p{margin:6px 0}
+.tycard .btn{margin-top:18px}
 .dress{text-align:center}
 .dress h2{margin:0 0 6px;font-size:clamp(2.6rem,12vw,3.6rem);color:#2f6f91}
 .swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px;margin:22px 0 4px}
@@ -499,7 +507,7 @@ form{display:grid;gap:16px}
 <fieldset><legend>What will you bring?</legend>
 <p class="hint" style="margin:0 0 8px">Optional. Pick as many as you like so we can avoid doubles.</p>
 <div class="chips" id="chips"></div></fieldset>
-<div><label class="f" for="note">Name Suggestions</label><input id="note" type="text" placeholder="Sample Name"></div>
+<div><label class="f" for="note">Comments</label><input id="note" type="text" placeholder="A message for baby boy"></div>
 <p class="err" id="err" role="alert"></p>
 <button class="btn" type="submit">RSVP</button>
 <p class="center" id="saved" style="margin:0;font-weight:700"></p>
@@ -511,6 +519,16 @@ form{display:grid;gap:16px}
 </form>
 </section>
 <p class="note"><a href="#" id="back">Back to envelope</a><br><br>Questions? Call or text Dave &amp; Charisse at <a href="tel:09659865293">0965 986 5293</a>.</p>
+</div>
+</div>
+
+<div class="ty" id="ty" role="dialog" aria-modal="true" aria-labelledby="tyh" hidden>
+<div class="tycard">
+<div class="row"><svg class="rb" viewBox="8 82 84 90" aria-hidden="true"><use href="#gsitfull"/></svg><svg class="rb" viewBox="6 80 92 90" aria-hidden="true"><use href="#gcarfull"/></svg></div>
+<h2 class="script" id="tyh">Thank you!</h2>
+<p id="tymsg" style="font-weight:700;font-size:1.25rem"></p>
+<p>We appreciate your time. Your RSVP was sent to Dave &amp; Charisse.</p>
+<button class="btn" type="button" id="again">Fill up again</button>
 </div>
 </div>
 
@@ -554,13 +572,14 @@ f.addEventListener("submit",function(e){
   msg="Baby Shower RSVP: "+(yes?"I’ll be there! 🎉":"I can’t make it this time.")+"\nName: "+name+(yes?"\nSeats: 1\nBringing: "+(bring.length?bring.join(", "):"Nothing yet"):"")+(note?"\nComments: "+note:"");
   $("out").className="out";$("act").hidden=true;sv.textContent="Sending your RSVP...";btn.disabled=true;
   post("rsvp",{name:name,coming:yes,guests:yes?1:0,bring:yes?bring:[],note:note,team:"Baby Boy"})
-  .then(function(r){if(!r||!r.ok)throw 0;sv.textContent="Thank you, "+name+"! Your RSVP was sent to Dave & Charisse.";btn.textContent="RSVP sent";})
+  .then(function(r){if(!r||!r.ok)throw 0;sv.textContent="";btn.textContent="RSVP sent";$("tymsg").textContent=yes?"Thank you for coming, "+name+"! We can’t wait to celebrate with you.":"Thank you for letting us know, "+name+". You’ll be missed!";$("ty").hidden=false;$("again").focus();})
   .catch(function(){
     sv.textContent="We couldn’t send your RSVP. Please try again, or send it by text below.";
     $("out").textContent=msg;$("out").className="out on";$("act").hidden=false;
     $("sms").href="sms:"+HOST_PHONE+"?&body="+encodeURIComponent(msg);
   }).then(function(){btn.disabled=false;});
 });
+$("again").addEventListener("click",function(){f.reset();$("ty").hidden=true;$("saved").textContent="";$("err").textContent="";f.querySelector("button[type=submit]").textContent="RSVP";$("name").focus();});
 $("copy").addEventListener("click",function(){var b=this;if(navigator.clipboard){navigator.clipboard.writeText(msg).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy message";},1800);},function(){});}});
 </script>
 </html>
