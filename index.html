@@ -51,7 +51,7 @@ linear-gradient(var(--sky1),var(--sky2))}
 .env{position:relative;z-index:1;overflow:hidden;min-height:100vh;display:grid;place-content:center;justify-items:center;padding:22vh 20px 8vh;gap:34px}
 .envwrap{position:relative;width:min(88vw,440px);aspect-ratio:3/2;cursor:pointer;perspective:1400px;outline-offset:10px;z-index:1}
 .tap{position:relative;z-index:1}
-.sky{position:absolute;inset:0;pointer-events:none}
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .sky svg{position:absolute;bottom:-150px;left:var(--x);width:var(--s);height:calc(var(--s)*1.67);animation:float var(--t) linear infinite;animation-delay:var(--d);opacity:.95;will-change:transform}
 @keyframes float{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(16px,-30vh) rotate(4deg)}50%{transform:translate(-10px,-65vh) rotate(-4deg)}75%{transform:translate(14px,-95vh) rotate(4deg)}100%{transform:translate(-6px,-135vh) rotate(-3deg)}}
 .envwrap>*{position:absolute}
@@ -61,19 +61,24 @@ linear-gradient(var(--sky1),var(--sky2))}
 .letter .tb{position:absolute;top:6px;height:auto;display:block}
 .letter .tb.l{left:10px;width:58px}.letter .tb.r{right:10px;width:74px}
 .pocket{inset:0;z-index:2;border-radius:6px;background:linear-gradient(#e6edf4,#dae3ec);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-.flap{left:0;right:0;top:0;height:54%;z-index:3;background:#edf3f9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.2s ease,z-index 0s .7s}
-.face{inset:0;z-index:4;pointer-events:none;display:grid;place-content:center;text-align:center;padding-top:14%;transition:opacity .7s}
+.flap{left:0;right:0;top:0;height:54%;z-index:3;background:#edf3f9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top}
+.flap2{left:0;right:0;top:0;height:54%;z-index:0;background:#edf3f9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(90deg);visibility:hidden}
+.envwrap{-webkit-tap-highlight-color:transparent;user-select:none}
+@keyframes flapA{from{transform:rotateX(0deg)}to{transform:rotateX(90deg);visibility:hidden}}
+@keyframes flapB{from{transform:rotateX(90deg);visibility:visible}to{transform:rotateX(180deg);visibility:visible}}
+.face{inset:0;z-index:4;pointer-events:none;display:grid;place-content:center;text-align:center;padding-top:14%;transition:opacity .7s,visibility 0s .7s}
 .face h1{font:400 clamp(2.2rem,9vw,3rem)/1.1 "Great Vibes",cursive;margin:0}
 .face p{margin:2px 0 0;font-size:1.05rem}
 .face .bow{position:absolute;width:54px;height:46px}
 .face .t1{left:5%;top:30%;transform:rotate(-10deg)}.face .t2{right:6%;bottom:6%;transform:rotate(10deg)}
-.open .face{opacity:0}.open .flap{transform:rotateX(180deg);z-index:0}.open .letter{transform:translateY(-62%)}
+.open .face{opacity:0;visibility:hidden}.open .flap{animation:flapA .6s ease-in forwards}.open .flap2{animation:flapB .6s ease-out .6s forwards}.open .letter{transform:translateY(-62%)}
 .tap{letter-spacing:.3em;font-size:.9rem;font-weight:600;color:var(--note);margin:0;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 #main{position:relative;z-index:1}
 .sheet{max-width:640px;margin:0 auto;padding:24px 14px 20px}
 body.shown .bunting{display:none}
-.poster{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(40,60,80,.22);background:#fbf8f0;line-height:0}
+.pg{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px);display:grid;place-items:center}
+.poster{width:min(100%,calc((100vh - 48px)*.707));width:min(100%,calc((100svh - 48px)*.707));margin:0 auto;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(40,60,80,.22);background:#fbf8f0;line-height:0}
 .poster svg{display:block;width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pf{animation:pfl 7s ease-in-out infinite alternate}
@@ -137,7 +142,7 @@ form{display:grid;gap:16px}
 .tycard h2{margin:6px 0 4px;font-size:clamp(3rem,14vw,4.2rem);color:#2f6f91}
 .tycard p{margin:6px 0}
 .tycard .btn{margin-top:18px}
-.dress{text-align:center}
+.dress{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 48px);min-height:calc(100svh - 48px)}
 .dress h2{margin:0 0 6px;font-size:clamp(2.6rem,12vw,3.6rem);color:#2f6f91}
 .swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px;margin:22px 0 4px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px}
@@ -338,6 +343,7 @@ form{display:grid;gap:16px}
 <div class="letter"><svg class="tb l" viewBox="8 82 84 90" aria-hidden="true"><use href="#gsitfull"/></svg><svg class="tb r" viewBox="6 80 92 90" aria-hidden="true"><use href="#gcarfull"/></svg><span>It’s a Boy!</span></div>
 <div class="pocket"></div>
 <div class="flap"></div>
+<div class="flap2"></div>
 <div class="face">
 <span class="bow t1"></span><span class="bow t2"></span>
 <h1>You’re Invited</h1><p>January 3, 2027</p>
@@ -348,7 +354,7 @@ form{display:grid;gap:16px}
 
 <div id="main" hidden>
 <div class="sheet">
-<article class="poster">
+<div class="pg"><article class="poster">
 <h1 class="sr">You’re invited to Dave &amp; Charisse’s Baby Shower</h1>
 <svg viewBox="0 0 1240 1754" role="img" aria-label="Baby shower invitation honoring the parents-to-be, Dave and Charisse. Sunday, January 3, 2027 at 10:00 AM, Residencia de Matiga, Lamanoc, Merida, Leyte.">
 <defs>
@@ -470,7 +476,7 @@ form{display:grid;gap:16px}
 <path d="M1026 1690q14 14 30 0M1078 1680q14 14 30 0" fill="none" stroke-linecap="round"/></g>
 <ellipse cx="1044" cy="1726" rx="12" ry="8" fill="#4a2f22"/></g>
 </svg>
-</article>
+</article></div>
 
 <section class="paper dress" id="dress" style="margin-top:22px">
 <p class="caps" style="margin-bottom:6px">Dress code</p>
@@ -511,7 +517,7 @@ form{display:grid;gap:16px}
 <fieldset><legend>What will you bring?</legend>
 <p class="hint" style="margin:0 0 8px">Optional. Pick as many as you like so we can avoid doubles.</p>
 <div class="chips" id="chips"></div></fieldset>
-<div><label class="f" for="note">Comments / Suggestions</label><input id="note" type="text" placeholder="A message for baby boy"></div>
+<div><label class="f" for="note">Comments</label><input id="note" type="text" placeholder="A message for baby boy"></div>
 <p class="err" id="err" role="alert"></p>
 <button class="btn" type="submit">RSVP</button>
 <p class="center" id="saved" style="margin:0;font-weight:700"></p>
@@ -541,6 +547,8 @@ var HOST_PHONE="09659865293";
 // RSVPs are saved to your Google Sheet through this Apps Script web app.
 var SHEET_URL="https://script.google.com/macros/s/AKfycby8618mD6PHDC1bE7ieNOOo2NgUS5yNqrKXIbaaCReC31PYZcQjgxHaJJGF5-ZQdoVz/exec";
 var $=function(i){return document.getElementById(i)};
+// keep the floating balloons & bears as a page-wide background so they stay after the envelope opens
+(function(){var s=document.querySelector(".sky");if(s)document.body.insertBefore(s,$("env"));})();
 var cancel=false;
 ["wheel","touchstart","keydown"].forEach(function(ev){window.addEventListener(ev,function(){cancel=true;},{passive:true});});
 // gentle parallax: the sky layer drifts up slowly as you scroll
