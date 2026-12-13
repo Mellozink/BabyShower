@@ -628,7 +628,7 @@ function closeRsvp(){rs.hidden=true;document.body.style.overflow="";}
 $("rsvpopen").addEventListener("click",function(e){e.preventDefault();openRsvp();});
 $("rsvpback").addEventListener("click",closeRsvp);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!rs.hidden&&$("ty").hidden)closeRsvp();});
-var items=["Cash gifts","Diapers","Wipes/Dry Wipes","Baby wash/shampoo","Baby Clothes","Bottles","Receiving Blankets","Burp cloths","Pacifiers","Baby lotion","Peaboo Baby Products"];
+var items=["Cash gifts","Wipes/Dry Wipes","Baby wash/shampoo","Baby Clothes","Bottles","Receiving Blankets","Burp cloths","Pacifiers","Baby lotion","Peaboo Baby Products"];
 items.forEach(function(t){var l=document.createElement("label");l.className="chip";l.innerHTML='<input type="checkbox" value="'+t+'"><span>'+t+'</span>';$("chips").appendChild(l);});
 var notes={"Diapers":"EQ, Rascals, Millie Moon & Moosegear","Wipes/Dry Wipes":"EQ and others","Baby wash/shampoo":"Aveeno, Cetaphil, Johnson’s","Bottles":"Dr. Isla. We prefer glass bottles.","Pacifiers":"Dr. Isla","Baby lotion":"Aveeno, Cetaphil, Johnson’s"};
 function showBrands(){var box=$("brands");box.textContent="";Array.prototype.forEach.call(document.querySelectorAll("#chips input:checked"),function(i){var n=notes[i.value];if(!n)return;var d=document.createElement("div"),b=document.createElement("b");b.textContent=i.value+" – preferred brands";d.appendChild(b);d.appendChild(document.createTextNode(n));box.appendChild(d);});}
